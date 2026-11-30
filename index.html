@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Robotics & Machines · Curso extracurricular de robótica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#000;--mag:#e6007e;--cy:#00b8e6;--mute:#55555f;--line:#e4e4ea;--bg:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "DM Sans",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:"Unbounded","DM Sans",system-ui,sans-serif;line-height:1.15;margin:0}
+h2{font-size:clamp(1.5rem,4vw,2.3rem);font-weight:800}
+h3{font-size:1.05rem;font-weight:500}
+p{margin:.5em 0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:72px 0 8px}
+.lead{color:var(--mute);max-width:62ch}
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;gap:6px 18px;align-items:center;overflow-x:auto;white-space:nowrap;min-height:52px}
+nav b{font-family:"Unbounded",sans-serif;font-weight:800;font-size:.85rem;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem;padding:4px 0;border-bottom:3px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--mag);outline:none}
+/* hero */
+.hero{padding-top:48px}
+.hero h1{font-size:clamp(2.4rem,9vw,5.6rem);font-weight:800;letter-spacing:-.02em}
+.hero .sub{font-size:1.2rem;max-width:58ch;margin-top:18px}
+.track{width:100%;height:auto;margin-top:26px;display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:20px}
+.stat{border:2px solid var(--ink);padding:12px 14px}
+.stat:nth-child(odd){box-shadow:5px 5px 0 var(--mag)}
+.stat:nth-child(even){box-shadow:5px 5px 0 var(--cy)}
+.stat b{font-family:"Unbounded",sans-serif;font-size:1.7rem;display:block;line-height:1.1}
+.stat span{font-size:.88rem;color:var(--mute)}
+/* cards */
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:26px}
+.card{border:2px solid var(--ink);padding:20px;background:#fff}
+.card.m{box-shadow:7px 7px 0 var(--mag)}
+.card.c{box-shadow:7px 7px 0 var(--cy)}
+.card h3{margin-bottom:6px}
+.card ul{margin:8px 0 0;padding-left:18px}
+.card li{margin:4px 0}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+/* tabs */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 8px}
+.tab{font:700 1rem "DM Sans",sans-serif;border:2px solid var(--ink);background:#fff;padding:12px 20px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:#fff;box-shadow:5px 5px 0 var(--mag)}
+.tab[data-i="1"][aria-selected=true]{box-shadow:5px 5px 0 var(--cy)}
+.tab:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.panel{border-top:6px solid var(--mag);padding-top:18px;margin-top:10px}
+.panel.alt{border-color:var(--cy)}
+.facts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:16px 0 26px}
+.facts div{border-left:5px solid var(--cy);padding-left:12px}
+.panel:not(.alt) .facts div{border-color:var(--mag)}
+.facts b{display:block;font-size:.85rem;color:var(--mute);font-weight:500}
+/* modules */
+details{border:2px solid var(--ink);margin:12px 0;background:#fff}
+summary{cursor:pointer;padding:14px 18px;display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font:800 1.3rem "Unbounded",sans-serif;color:var(--mag);width:1.1em}
+details[open] summary::before{content:"–"}
+summary:focus-visible{outline:3px solid var(--cy);outline-offset:-3px}
+summary h3{flex:1 1 240px}
+summary small{color:var(--mute)}
+details[open]{box-shadow:6px 6px 0 var(--cy)}
+.body{padding:0 18px 16px}
+ol.l{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px 26px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+ol.l li{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+ol.l .n{font:500 .8rem "Unbounded",sans-serif;min-width:1.8em;color:var(--mute)}
+ol.l .t{flex:1}
+.c{}
+i.x{font:700 .72rem "DM Sans",sans-serif;font-style:normal;width:22px;height:22px;display:inline-grid;place-items:center;border-radius:50%;margin-left:3px;border:2px solid var(--ink)}
+i.x.M{background:var(--cy)}
+i.x.E{background:var(--mag);color:#fff}
+i.x.P{background:#fff}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem;color:var(--mute);margin:6px 0 0}
+/* competition / bars */
+.bar{margin:12px 0}
+.bar div{display:flex;justify-content:space-between;font-weight:500}
+.bar span{display:block;height:12px;margin-top:4px;background:linear-gradient(90deg,var(--mag),var(--cy));border:2px solid var(--ink)}
+.steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:24px;counter-reset:s}
+.steps div{border:2px solid var(--ink);padding:16px;position:relative}
+.steps div::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:14px;background:var(--mag);color:#fff;font:800 .95rem "Unbounded",sans-serif;width:30px;height:30px;display:grid;place-items:center}
+.steps div:nth-child(even)::before{background:var(--cy);color:#000}
+.note{background:#f6f6f9;border-left:6px solid var(--mag);padding:14px 18px;margin-top:22px}
+footer{margin-top:80px;border-top:2px solid var(--ink);padding:26px 0 40px;color:var(--mute);font-size:.92rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}animateMotion{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b id="brand"></b>
+<a href="#sobre">Sobre</a><a href="#eixos">Eixos</a><a href="#publico">Público</a><a href="#trilhas">Trilhas</a><a href="#industria">Indústria</a><a href="#estrutura">Estrutura</a><a href="#calendario">Calendário</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<h1 id="h-title"></h1>
+<p class="sub" id="h-sub"></p>
+<svg class="track" viewBox="0 0 700 150" role="img" aria-label="Robô percorrendo uma pista de linha">
+<path id="pista" d="M10 120 H170 C230 120 230 30 290 30 H380 C450 30 450 110 520 110 H690" fill="none" stroke="#e6007e" stroke-width="12" stroke-linecap="round"/>
+<path d="M10 138 H170 C230 138 230 48 290 48 H380 C450 48 450 128 520 128 H690" fill="none" stroke="#00b8e6" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+<g><rect x="-16" y="-10" width="32" height="20" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="8" cy="0" r="4" fill="#00b8e6"/><circle cx="-9" cy="-12" r="4" fill="#000"/><circle cx="-9" cy="12" r="4" fill="#000"/>
+<animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#pista"/></animateMotion></g>
+</svg>
+<div class="stats" id="stats"></div>
+</div></header>
+
+<main class="wrap">
+<section id="sobre"><h2 id="s-title"></h2><p class="lead" id="s-text"></p><div class="grid" id="s-goals"></div></section>
+<section id="eixos"><h2>Três eixos em cada aula</h2><p class="lead" id="e-lead"></p><div class="grid" id="eixos-grid"></div></section>
+<section id="publico"><h2>Para quem é</h2><p class="lead" id="p-lead"></p><div class="grid" id="p-grid"></div></section>
+<section id="trilhas"><h2>Trilhas e módulos</h2><p class="lead" id="t-lead"></p>
+<div class="tabs" role="tablist" id="tabs"></div><div id="panel"></div>
+<div class="legend" id="legend"></div></section>
+<section id="industria"><h2 id="i-title"></h2><p class="lead" id="i-text"></p><div class="steps" id="i-steps"></div><div class="note" id="i-note"></div></section>
+<section id="estrutura"><h2>Estrutura, materiais e avaliação</h2><div class="grid" id="est-grid"></div>
+<h3 style="margin-top:34px">Como o aluno é avaliado</h3><div id="aval" style="max-width:640px"></div></section>
+<section id="calendario"><h2>Calendário do ano</h2><p class="lead" id="c-lead"></p><div class="steps" id="c-steps"></div></section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+/* ===========================================================
+   CONTEÚDO EDITÁVEL: altere somente os textos dentro deste
+   objeto. A página inteira é montada a partir dele.
+   - Aulas: ["Título da aula", "MEP"]  (M=Mecânica, E=Eletroeletrônica, P=Programação)
+   - Para adicionar um módulo/trilha, copie um bloco existente.
+   =========================================================== */
+const C = {
+  nome: "Robotics & Machines",
+  chamada: "Você constrói, programa e leva o robô para casa. Depois, ele entra na pista da Future Fest.",
+  stats: [["32","aulas por ano"],["90 min","por semana"],["15","alunos por turma"],["4","módulos práticos"]],
+
+  sobre: {
+    titulo: "Um curso para aprender robótica construindo um robô de verdade",
+    texto: "Em aulas duplas semanais, os alunos descobrem como mecânica, eletroeletrônica e programação trabalham juntas. Cada aula termina com uma prática que funciona (ou não funciona, e é preciso descobrir por quê). Ao final do ano, o robô construído por cada aluno vai à Future Fest e depois para casa.",
+    objetivos: [
+      ["Construir", "Montar um robô completo, do chassi à fiação, com ferramentas e solda simples."],
+      ["Programar", "Dar decisões ao robô: ler sensores, tomar decisões e controlar motores."],
+      ["Competir e apresentar", "Testar, melhorar com dados e apresentar o projeto ao público da Future Fest."]
+    ]
+  },
+
+  eixos: {
+    texto: "Cada aula combina pelo menos dois eixos. Assim o aluno vê o robô como um sistema, e não como assuntos separados.",
+    lista: [
+      ["M", "Mecânica", "Estrutura, engrenagens, atrito, estabilidade, torque, transmissão e cinemática.", "m"],
+      ["E", "Eletroeletrônica", "Tensão e corrente, circuitos, sensores, motores, baterias, drivers e solda.", "c"],
+      ["P", "Programação", "Lógica, condicionais, laços, PWM, estados e controle (PID no Médio).", "m"]
+    ]
+  },
+
+  publico: {
+    texto: "Dois segmentos, a mesma espinha dorsal. Muda a profundidade e o cenário: educacional no Fundamental 2 e industrial no Ensino Médio.",
+    cards: [
+      ["Fundamental 2 · 6º ao 9º ano", "Sem conhecimento prévio. Aprende conceitos básicos fazendo, com blocos e depois C++ básico.", "m"],
+      ["Ensino Médio · 1ª a 3ª série", "Sem experiência prévia obrigatória (nivelamento nas primeiras aulas). Trabalha com cálculos, controle e documentação técnica.", "c"],
+      ["Turmas pequenas", "Até 15 alunos por turma, com monitor de apoio nas aulas de solda e calibração.", "m"]
+    ]
+  },
+
+  trilhas: [
+    {
+      aba: "Fundamental 2",
+      fatos: [
+        ["Projeto final", "Carrinho seguidor de linha com desvio de obstáculos e resgate"],
+        ["Cenário", "Educacional, inspirado na Olimpíada Brasileira de Robótica (OBR)"],
+        ["Programação", "Blocos e Tinkercad, evoluindo para C++ no Arduino"],
+        ["Níveis", "Nível 1 (6º–7º): linha, gap e 1 obstáculo · Nível 2 (8º–9º): intersecções, rampa e resgate"]
+      ],
+      modulos: [
+        { nome: "Módulo 1 · Fundamentos", quando: "Fev–Mar", aulas: [
+          ["Partes de um robô · carrinho de papelão","ME"],["Tensão e corrente · algoritmos","EP"],["Série e paralelo · atrito e tração","ME"],["Multímetro · primeiro programa","EP"],
+          ["Engrenagens · velocidade e força","ME"],["Botão e condicional · semáforo","PE"],["Centro de massa · fluxograma","MP"],["Mini-desafio 1: carrinho com LED","MEP"]] },
+        { nome: "Módulo 2 · Movimento e Controle", quando: "Abr–Jun", aulas: [
+          ["PWM · variáveis","EP"],["Ponte H · sentido do motor","EM"],["Laços · curvas e giro das rodas","PM"],["Sensor infravermelho · leitura","EP"],
+          ["Roda, tempo e distância","MP"],["Baterias · solda simples","EM"],["Sensor + condicional","PE"],["Mini-desafio 2: parar na linha","MEP"]] },
+        { nome: "Módulo 3 · Seguidor de Linha", quando: "Ago–Set", aulas: [
+          ["Calibração · limiar do sensor","EP"],["Posição dos sensores · lógica","PM"],["Montagem do robô definitivo","ME"],["Primeiro seguimento · depuração","EP"],
+          ["Velocidade e curvas fechadas","PM"],["Gaps e intersecções","PE"],["Desvio de obstáculos","MP"],["Mini-desafio 3: pista modular","MEP"]] },
+        { nome: "Módulo 4 · Resgate e Future Fest", quando: "Out–Nov", aulas: [
+          ["Servo · mecanismo de resgate","MEP"],["Estados do robô · ciclo de resgate","PE"],["Testes com dados · ajustes","PM"],["Inspeção técnica","ME"],
+          ["Documentação · pitch","EP"],["Ensaio geral","MEP"],["Competição na Future Fest","MEP"],["Reflexão e portfólio",""]] }
+      ],
+      competicao: {
+        nome: "Competição interna estilo OBR · Future Fest",
+        texto: "Pista modular com retas, curvas, interrupção na linha, obstáculo, intersecção e uma zona de resgate. O robô é totalmente autônomo. Quem não vence a corrida ainda pontua com o caderno de projeto e o pitch.",
+        pontos: [["Desempenho na pista",50],["Caderno de projeto",25],["Pitch de 3 minutos",25]]
+      }
+    },
+    {
+      aba: "Ensino Médio",
+      fatos: [
+        ["Projeto final", "Mini AGV (veículo guiado automático) com controle PID e telemetria"],
+        ["Cenário", "Industrial: logística interna de uma mini fábrica"],
+        ["Programação", "C++ em Arduino/ESP32, código modular e máquina de estados"],
+        ["Extensões", "Braço robótico, IoT industrial e preparação para competições"]
+      ],
+      modulos: [
+        { nome: "Módulo 1 · Fundamentos e Contexto Industrial", quando: "Fev–Mar", aulas: [
+          ["AGVs na indústria · segurança","ME"],["Ohm e potência · torque","EM"],["GPIO · entradas e saídas","EP"],["Cinemática diferencial · trajetória","MP"],
+          ["Tensão, velocidade e torque","EM"],["CAD 3D · suporte de componentes","ME"],["Interrupções · parada de emergência","PE"],["Entrega 1: especificação do AGV","MEP"]] },
+        { nome: "Módulo 2 · Eletrônica e Sistemas Embarcados", quando: "Abr–Jun", aulas: [
+          ["ADC · filtros de sinal","EP"],["Drivers · dissipação","EM"],["Encoders · odometria","PM"],["Sensores de distância","EP"],
+          ["Impressão 3D · chassi","ME"],["Modularização · datasheets","PE"],["Solda · PCB opcional","EM"],["Entrega 2: subsistemas validados","MEP"]] },
+        { nome: "Módulo 3 · Controle e Integração", quando: "Ago–Set", aulas: [
+          ["Liga-desliga × proporcional","PM"],["Controle PID","PE"],["Sintonia de Kp, Ki e Kd","PM"],["Máquina de estados · cor/RFID","PE"],
+          ["Visita ou palestra da empresa parceira","MEP"],["Telemetria sem fio","EP"],["Testes e gráficos de erro","PM"],["Entrega 3: AGV funcional","MEP"]] },
+        { nome: "Módulo 4 · Validação e Desafio Industrial", quando: "Out–Nov", aulas: [
+          ["Análise de falhas (FMEA)","ME"],["Otimização por dados","PM"],["Segurança funcional","EP"],["Documentação técnica","EPM"],
+          ["Mentoria da empresa parceira","MEP"],["Frota e regra de tráfego","PE"],["Desafio Logístico na Future Fest","MEP"],["Reflexão e portfólio",""]] }
+      ],
+      competicao: {
+        nome: "Desafio Logístico · Future Fest",
+        texto: "Em uma mini fábrica, cada AGV recebe uma carga, identifica o destino por cor ou RFID, respeita a regra de tráfego na intersecção e volta à base. Todo AGV tem botão de parada de emergência.",
+        pontos: [["Entregas corretas e precisão",40],["Segurança",15],["Documentação e telemetria",25],["Pitch para a banca",20]]
+      }
+    }
+  ],
+
+  industria: {
+    titulo: "Experiência industrial com empresas parceiras",
+    texto: "O Ensino Médio apresenta o mini AGV como solução para um problema real de logística interna. A escola já tem contato com empresas do setor (como KUKA Robotics, Mercedes-Benz e Scania), a parceria será confirmada antes da divulgação.",
+    passos: [
+      ["Visita ou palestra", "No início do Módulo 3, um profissional mostra como AGVs e robôs trabalham na linha de produção."],
+      ["Mentoria de projeto", "Um engenheiro dá retorno técnico sobre o AGV antes dos ajustes finais."],
+      ["Banca na Future Fest", "A empresa acompanha o Desafio Logístico e avalia as apresentações."]
+    ],
+    nota: "Nome das empresas nos materiais de divulgação somente após aceite formal por escrito. Visitas externas exigem autorização dos responsáveis."
+  },
+
+  estrutura: [
+    ["Aulas", "2 aulas seguidas de 45 min por semana (90 min). 32 aulas em 9 meses letivos, em 4 módulos de 8 aulas.", "m"],
+    ["Materiais", "Kit padronizado, pago pelas famílias e comprado em lote. O valor exato depende da cotação com fornecedores.", "c"],
+    ["Certificado", "Lista as competências desenvolvidas e a carga horária, com QR code para o portfólio do aluno.", "m"],
+    ["Segurança", "Solda sempre supervisionada, baterias carregadas com carregador adequado e óculos de proteção na bancada.", "c"],
+    ["Equipe", "Professor responsável e monitor/estagiário nas aulas de solda e calibração, em turmas de até 15 alunos.", "m"],
+    ["Formato", "Presencial, com apoio online (simuladores, vídeos de revisão e roteiros).", "c"]
+  ],
+  avaliacao: [["Participação e trabalho em equipe",20],["Mini-desafios e entregas parciais",30],["Caderno de projeto e documentação",20],["Robô final funcionando",20],["Apresentação na Future Fest",10]],
+
+  calendario: {
+    texto: "O calendário se ajusta à data oficial da Future Fest, assim que ela for confirmada.",
+    fases: [
+      ["Fev–Mar", "Módulo 1: fundamentos, primeiros circuitos e mini-desafio 1."],
+      ["Abr–Jun", "Módulo 2: eletrônica, sensores, motores e mini-desafio 2. Fechamento antes do recesso."],
+      ["Ago–Set", "Módulo 3: robô em pista, controle e integração. Robô funcional no fim do módulo."],
+      ["Out–Nov", "Módulo 4: testes, documentação, ensaios e competição na Future Fest."]
+    ]
+  },
+  rodape: "Robotics & Machines · Curso extracurricular · Fundamental 2 e Ensino Médio"
+};
+
+/* ===================== motor da página (não precisa editar) ===================== */
+const $ = s => document.querySelector(s);
+const AX = {M:"Mecânica",E:"Eletroeletrônica",P:"Programação"};
+const chips = s => [...s].map(k => `<i class="x ${k}" title="${AX[k]}">${k}</i>`).join("");
+const card = ([t,d,c]) => `<div class="card ${c}"><h3>${t}</h3><p>${d}</p></div>`;
+
+$("#brand").textContent = C.nome;
+$("#h-title").textContent = C.nome;
+$("#h-sub").textContent = C.chamada;
+$("#stats").innerHTML = C.stats.map(([n,l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+$("#s-title").textContent = C.sobre.titulo;
+$("#s-text").textContent = C.sobre.texto;
+$("#s-goals").innerHTML = C.sobre.objetivos.map(([t,d],i) => card([t,d,i%2?"c":"m"])).join("");
+$("#e-lead").textContent = C.eixos.texto;
+$("#eixos-grid").innerHTML = C.eixos.lista.map(([k,t,d,c]) => `<div class="card ${c}"><h3>${chips(k)} ${t}</h3><p>${d}</p></div>`).join("");
+$("#p-lead").textContent = C.publico.texto;
+$("#p-grid").innerHTML = C.publico.cards.map(card).join("");
+$("#t-lead").textContent = "Escolha a trilha e abra cada módulo para ver o que acontece em cada aula. Os pontos coloridos mostram quais eixos a aula combina.";
+$("#legend").innerHTML = Object.entries(AX).map(([k,v]) => `<span>${chips(k)} ${v}</span>`).join("");
+$("#i-title").textContent = C.industria.titulo;
+$("#i-text").textContent = C.industria.texto;
+$("#i-steps").innerHTML = C.industria.passos.map(([t,d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join("");
+$("#i-note").textContent = C.industria.nota;
+$("#est-grid").innerHTML = C.estrutura.map(card).join("");
+const bars = rows => rows.map(([l,v]) => `<div class="bar"><div><span style="all:unset">${l}</span><b>${v}%</b></div><span style="width:${v*2}%"></span></div>`).join("");
+$("#aval").innerHTML = bars(C.avaliacao);
+$("#c-lead").textContent = C.calendario.texto;
+$("#c-steps").innerHTML = C.calendario.fases.map(([q,d]) => `<div><h3>${q}</h3><p>${d}</p></div>`).join("");
+$("#foot").textContent = C.rodape;
+
+function painel(i){
+  const t = C.trilhas[i];
+  $("#panel").innerHTML = `<div class="panel ${i?"alt":""}">
+    <div class="facts">${t.fatos.map(([k,v]) => `<div><b>${k}</b>${v}</div>`).join("")}</div>
+    ${t.modulos.map((m,j) => `<details ${j===0?"open":""}><summary><h3>${m.nome}</h3><small>${m.quando} · ${m.aulas.length} aulas</small></summary>
+      <div class="body"><ol class="l">${m.aulas.map((a,n) => `<li><span class="n">${j*8+n+1}</span><span class="t">${a[0]}</span><span>${chips(a[1])}</span></li>`).join("")}</ol></div></details>`).join("")}
+    <div class="card ${i?"c":"m"}" style="margin-top:26px"><h3>${t.competicao.nome}</h3><p>${t.competicao.texto}</p>${bars(t.competicao.pontos)}</div></div>`;
+}
+$("#tabs").innerHTML = C.trilhas.map((t,i) => `<button class="tab" role="tab" data-i="${i}" aria-selected="${i===0}">${t.aba}</button>`).join("");
+$("#tabs").addEventListener("click", e => {
+  const b = e.target.closest(".tab"); if(!b) return;
+  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x===b));
+  painel(+b.dataset.i);
+});
+painel(0);
+</script>
+</body>
+</html>
