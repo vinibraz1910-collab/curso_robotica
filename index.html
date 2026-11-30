@@ -88,13 +88,20 @@ i.x.P{background:#fff}
 .steps div::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:14px;background:var(--mag);color:#fff;font:800 .95rem "Unbounded",sans-serif;width:30px;height:30px;display:grid;place-items:center}
 .steps div:nth-child(even)::before{background:var(--cy);color:#000}
 .note{background:#f6f6f9;border-left:6px solid var(--mag);padding:14px 18px;margin-top:22px}
+.mats{max-width:760px;margin-top:18px;border-top:2px solid var(--ink)}
+.mat{display:grid;grid-template-columns:auto 4.6em 1fr;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:10px 4px;cursor:pointer}
+.mat input{width:22px;height:22px;accent-color:var(--mag)}
+.mat b{font:500 .95rem "Unbounded",sans-serif}
+.mat small{display:block;color:var(--mute);font-size:.9rem}
+.mat:has(input:checked) strong{text-decoration:line-through;color:var(--mute)}
+#mat-prog{font-weight:700}
 footer{margin-top:80px;border-top:2px solid var(--ink);padding:26px 0 40px;color:var(--mute);font-size:.92rem}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}animateMotion{display:none}}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><b id="brand"></b>
-<a href="#sobre">Sobre</a><a href="#eixos">Eixos</a><a href="#publico">Público</a><a href="#trilhas">Trilhas</a><a href="#industria">Indústria</a><a href="#estrutura">Estrutura</a><a href="#calendario">Calendário</a></div></nav>
+<a href="#sobre">Sobre</a><a href="#eixos">Eixos</a><a href="#publico">Público</a><a href="#trilhas">Trilhas</a><a href="#industria">Indústria</a><a href="#estrutura">Estrutura</a><a href="#calendario">Calendário</a><a href="#materiais">Materiais</a></div></nav>
 
 <header class="hero"><div class="wrap">
 <h1 id="h-title"></h1>
@@ -116,9 +123,10 @@ footer{margin-top:80px;border-top:2px solid var(--ink);padding:26px 0 40px;color
 <div class="tabs" role="tablist" id="tabs"></div><div id="panel"></div>
 <div class="legend" id="legend"></div></section>
 <section id="industria"><h2 id="i-title"></h2><p class="lead" id="i-text"></p><div class="steps" id="i-steps"></div><div class="note" id="i-note"></div></section>
-<section id="estrutura"><h2>Estrutura, materiais e avaliação</h2><div class="grid" id="est-grid"></div>
-<h3 style="margin-top:34px">Como o aluno é avaliado</h3><div id="aval" style="max-width:640px"></div></section>
+<section id="estrutura"><h2>Estrutura e premiação</h2><div class="grid" id="est-grid"></div>
+<h3 style="margin-top:34px">Premiação por categoria</h3><p class="lead" id="aval-lead"></p><div class="grid" id="aval"></div></section>
 <section id="calendario"><h2>Calendário do ano</h2><p class="lead" id="c-lead"></p><div class="steps" id="c-steps"></div></section>
+<section id="materiais"><h2>Materiais por aluno</h2><p class="lead" id="mat-lead"></p><p id="mat-prog"></p><div class="mats" id="mat-list"></div><div class="note" id="mat-obs"></div></section>
 </main>
 <footer><div class="wrap" id="foot"></div></footer>
 
@@ -154,22 +162,22 @@ const C = {
   },
 
   publico: {
-    texto: "Dois segmentos, a mesma espinha dorsal. Muda a profundidade e o cenário: educacional no Fundamental 2 e industrial no Ensino Médio.",
+    texto: "Dois níveis, a mesma espinha dorsal. Muda a profundidade e o cenário: educacional no Nível 1 e industrial no Nível 2.",
     cards: [
-      ["Fundamental 2 · 6º ao 9º ano", "Sem conhecimento prévio. Aprende conceitos básicos fazendo, com blocos e depois C++ básico.", "m"],
-      ["Ensino Médio · 1ª a 3ª série", "Sem experiência prévia obrigatória (nivelamento nas primeiras aulas). Trabalha com cálculos, controle e documentação técnica.", "c"],
-      ["Turmas pequenas", "Até 15 alunos por turma, com monitor de apoio nas aulas de solda e calibração.", "m"]
+      ["Nível 1 · 6º ao 8º ano", "Sem conhecimento prévio. Aprende conceitos básicos fazendo, com blocos e depois C++ básico. Cenário educacional, inspirado na OBR.", "m"],
+      ["Nível 2 · 9º ano ao 3º ano do Médio (regular e técnico)", "Sem experiência prévia obrigatória (nivelamento nas primeiras aulas). Trabalha com cálculos, controle e documentação técnica em cenário industrial. Missão base para todos e missões bônus para quem já tem repertório.", "c"],
+      ["Turmas pequenas", "Aproximadamente 15 alunos por turma, para acompanhar de perto cada aluno.", "m"]
     ]
   },
 
   trilhas: [
     {
-      aba: "Fundamental 2",
+      aba: "Nível 1 · 6º ao 8º ano",
       fatos: [
         ["Projeto final", "Carrinho seguidor de linha com desvio de obstáculos e resgate"],
         ["Cenário", "Educacional, inspirado na Olimpíada Brasileira de Robótica (OBR)"],
-        ["Programação", "Blocos e Tinkercad, evoluindo para C++ no Arduino"],
-        ["Níveis", "Nível 1 (6º–7º): linha, gap e 1 obstáculo · Nível 2 (8º–9º): intersecções, rampa e resgate"]
+        ["Programação", "Blocos e Tinkercad, evoluindo aos poucos para C++ no ESP32"],
+        ["Missões", "Missão base para todos (linha, gap e 1 obstáculo) e missões bônus: intersecções, rampa e resgate"]
       ],
       modulos: [
         { nome: "Módulo 1 · Fundamentos", quando: "Fev–Mar", aulas: [
@@ -192,19 +200,19 @@ const C = {
       }
     },
     {
-      aba: "Ensino Médio",
+      aba: "Nível 2 · 9º ano ao 3º médio (regular e técnico)",
       fatos: [
         ["Projeto final", "Mini AGV (veículo guiado automático) com controle PID e telemetria"],
         ["Cenário", "Industrial: logística interna de uma mini fábrica"],
         ["Programação", "C++ em Arduino/ESP32, código modular e máquina de estados"],
-        ["Extensões", "Braço robótico, IoT industrial e preparação para competições"]
+        ["Missões em camadas", "Missão base para todos e missões bônus para quem já tem repertório, como alunos do técnico"]
       ],
       modulos: [
         { nome: "Módulo 1 · Fundamentos e Contexto Industrial", quando: "Fev–Mar", aulas: [
           ["AGVs na indústria · segurança","ME"],["Ohm e potência · torque","EM"],["GPIO · entradas e saídas","EP"],["Cinemática diferencial · trajetória","MP"],
           ["Tensão, velocidade e torque","EM"],["CAD 3D · suporte de componentes","ME"],["Interrupções · parada de emergência","PE"],["Entrega 1: especificação do AGV","MEP"]] },
         { nome: "Módulo 2 · Eletrônica e Sistemas Embarcados", quando: "Abr–Jun", aulas: [
-          ["ADC · filtros de sinal","EP"],["Drivers · dissipação","EM"],["Encoders · odometria","PM"],["Sensores de distância","EP"],
+          ["ADC · filtros de sinal","EP"],["Drivers · dissipação","EM"],["Velocidade e distância · calibração","PM"],["Sensores de distância","EP"],
           ["Impressão 3D · chassi","ME"],["Modularização · datasheets","PE"],["Solda · PCB opcional","EM"],["Entrega 2: subsistemas validados","MEP"]] },
         { nome: "Módulo 3 · Controle e Integração", quando: "Ago–Set", aulas: [
           ["Liga-desliga × proporcional","PM"],["Controle PID","PE"],["Sintonia de Kp, Ki e Kd","PM"],["Máquina de estados · cor/RFID","PE"],
@@ -223,7 +231,7 @@ const C = {
 
   industria: {
     titulo: "Experiência industrial com empresas parceiras",
-    texto: "O Ensino Médio apresenta o mini AGV como solução para um problema real de logística interna. A escola já tem contato com empresas do setor (como KUKA Robotics, Mercedes-Benz e Scania), a parceria será confirmada antes da divulgação.",
+    texto: "O Nível 2 apresenta o mini AGV como solução para um problema real de logística interna. A escola já tem contato com empresas do setor (como KUKA Robotics, Mercedes-Benz e Scania), a parceria será confirmada antes da divulgação.",
     passos: [
       ["Visita ou palestra", "No início do Módulo 3, um profissional mostra como AGVs e robôs trabalham na linha de produção."],
       ["Mentoria de projeto", "Um engenheiro dá retorno técnico sobre o AGV antes dos ajustes finais."],
@@ -234,13 +242,23 @@ const C = {
 
   estrutura: [
     ["Aulas", "2 aulas seguidas de 45 min por semana (90 min). 32 aulas em 9 meses letivos, em 4 módulos de 8 aulas.", "m"],
-    ["Materiais", "Kit padronizado, pago pelas famílias e comprado em lote. O valor exato depende da cotação com fornecedores.", "c"],
-    ["Certificado", "Lista as competências desenvolvidas e a carga horária, com QR code para o portfólio do aluno.", "m"],
+    ["Materiais", "Lista fechada de materiais por aluno, comprada por cada família antes das aulas que usam cada item. Veja a aba Materiais.", "c"],
+    ["Certificado", "Todos os alunos recebem certificado com as competências desenvolvidas e a carga horária, com QR code para o portfólio.", "m"],
     ["Segurança", "Solda sempre supervisionada, baterias carregadas com carregador adequado e óculos de proteção na bancada.", "c"],
-    ["Equipe", "Professor responsável e monitor/estagiário nas aulas de solda e calibração, em turmas de até 15 alunos.", "m"],
+    ["Equipe", "Professor responsável, em turmas de aproximadamente 15 alunos. A solda é feita em estações rotativas.", "m"],
     ["Formato", "Presencial, com apoio online (simuladores, vídeos de revisão e roteiros).", "c"]
   ],
-  avaliacao: [["Participação e trabalho em equipe",20],["Mini-desafios e entregas parciais",30],["Caderno de projeto e documentação",20],["Robô final funcionando",20],["Apresentação na Future Fest",10]],
+  premiacao: {
+    texto: "Não há nota. Os alunos recebem feedback por rubrica e todos ganham certificado. Em cada nível, quem for melhor em cada categoria recebe um prêmio diferente ao final do ano, com critérios divulgados desde a primeira aula.",
+    itens: [
+      ["Melhor desempenho na pista","Mais pontos nas rodadas da Future Fest."],
+      ["Melhor documentação","Caderno de projeto e portfólio mais claros e completos."],
+      ["Melhor pitch","Apresentação mais clara e envolvente para a banca."],
+      ["Maior evolução no ano","Quem mais avançou do primeiro ao último módulo."],
+      ["Melhor design","Robô com melhor acabamento, organização e identidade visual."],
+      ["Melhor trabalho em equipe","Quem mais colaborou e ajudou os colegas."]
+    ]
+  },
 
   calendario: {
     texto: "O calendário se ajusta à data oficial da Future Fest, assim que ela for confirmada.",
@@ -251,7 +269,40 @@ const C = {
       ["Out–Nov", "Módulo 4: testes, documentação, ensaios e competição na Future Fest."]
     ]
   },
-  rodape: "Robotics & Machines · Curso extracurricular · Fundamental 2 e Ensino Médio"
+  materiais: {
+    texto: "Lista por aluno, igual para os dois níveis. Cada família compra os itens antes das aulas que os usam. Marque o que já separou.",
+    itens: [
+      ["4","Motor DC 5 V","Tração das quatro rodas"],
+      ["4","Rodinhas","Rodas do chassi"],
+      ["2","Ponte H L298N","Aciona os motores; o regulador integrado fornece 5 V"],
+      ["1","ESP32 DevKit","Cérebro do robô"],
+      ["1","Shield de expansão para ESP32 DevKit","Facilita as ligações e a alimentação (tem redutor de tensão próprio)"],
+      ["1","Pack para duas baterias 3,7 V","Suporte e ligação das baterias"],
+      ["2","Baterias 3,7 V","Energia do robô"],
+      ["1","Carregador de baterias 3,7 V (recomendação)","A escola já tem; recomendado apenas para quem quiser carregar em casa"],
+      ["1","Chave liga/desliga","Liga e desliga o robô"],
+      ["20","Jumpers macho/macho","Ligações entre módulos"],
+      ["20","Jumpers fêmea/fêmea","Ligações entre módulos"],
+      ["20","Jumpers macho/fêmea","Ligações entre módulos"],
+      ["5","Conectores WAGO de 5 conexões","Emendas e distribuição de energia sem solda"],
+      ["1","Sensor de cor TCS230","Marcas de cor na pista; destino por cor no Nível 2"],
+      ["1","Sensor ultrassônico HC-SR04","Distância e desvio de obstáculos"],
+      ["2","Sensor infravermelho LM393","Seguir a linha"],
+      ["1","Servo motor micro SG90S (engrenagem de metal)","Mecanismo de resgate (Nível 1) e empurrador de carga (Nível 2)"],
+      ["1","Resistor de 1 kΩ","Divisor de tensão do sensor ultrassônico"],
+      ["1","Resistor de 2 kΩ","Divisor de tensão do sensor ultrassônico"],
+      ["100 g","Filamento PLA (cores livres)","Impressão 3D de chassi e peças"],
+      ["1","Estanho 22 g com fluxo de solda (Cobix)","Soldagem dos módulos"]
+    ],
+    obs: [
+      "Use o modelo de ESP32 DevKit e de shield indicados pela escola: a pinagem muda entre versões.",
+      "O pino de eco do HC-SR04 sai em 5 V. Ligue-o ao ESP32 pelo divisor com os resistores de 1 kΩ e 2 kΩ.",
+      "O L298N tem regulador de 5 V e o shield também reduz a tensão. Os roteiros orientam como alimentar cada parte.",
+      "Os roteiros limitam o PWM no início para proteger os motores de 5 V.",
+      "Antes da competição, a escola faz uma inspeção técnica de todos os robôs."
+    ]
+  },
+  rodape: "Robotics & Machines · Curso extracurricular · Nível 1 e Nível 2"
 };
 
 /* ===================== motor da página (não precisa editar) ===================== */
@@ -279,10 +330,16 @@ $("#i-steps").innerHTML = C.industria.passos.map(([t,d]) => `<div><h3>${t}</h3><
 $("#i-note").textContent = C.industria.nota;
 $("#est-grid").innerHTML = C.estrutura.map(card).join("");
 const bars = rows => rows.map(([l,v]) => `<div class="bar"><div><span style="all:unset">${l}</span><b>${v}%</b></div><span style="width:${v*2}%"></span></div>`).join("");
-$("#aval").innerHTML = bars(C.avaliacao);
+$("#aval-lead").textContent = C.premiacao.texto;
+$("#aval").innerHTML = C.premiacao.itens.map(([t,d],i) => card([t,d,i%2?"c":"m"])).join("");
 $("#c-lead").textContent = C.calendario.texto;
 $("#c-steps").innerHTML = C.calendario.fases.map(([q,d]) => `<div><h3>${q}</h3><p>${d}</p></div>`).join("");
 $("#foot").textContent = C.rodape;
+$("#mat-lead").textContent = C.materiais.texto;
+$("#mat-list").innerHTML = C.materiais.itens.map(([q,i,u]) => `<label class="mat"><input type="checkbox"><b>${q}</b><span><strong>${i}</strong><small>${u}</small></span></label>`).join("");
+$("#mat-obs").innerHTML = "<h3>Antes de comprar</h3><ul>" + C.materiais.obs.map(o => `<li>${o}</li>`).join("") + "</ul>";
+const prog = () => { const a = document.querySelectorAll("#mat-list input"); $("#mat-prog").textContent = [...a].filter(x => x.checked).length + " de " + a.length + " itens separados"; };
+$("#mat-list").addEventListener("change", prog); prog();
 
 function painel(i){
   const t = C.trilhas[i];
@@ -302,3 +359,4 @@ painel(0);
 </script>
 </body>
 </html>
+
